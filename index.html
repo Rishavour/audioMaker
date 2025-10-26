@@ -16,9 +16,6 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
         .container {
@@ -26,7 +23,7 @@
             border-radius: 20px;
             padding: 40px;
             max-width: 1100px;
-            width: 100%;
+            margin: 0 auto;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
 
@@ -42,6 +39,138 @@
             font-size: 0.9em;
         }
 
+        .info-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .info-box strong {
+            color: #f59e0b;
+        }
+
+        .voice-selector {
+            background: #f8f9ff;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .voice-selector h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .voice-option {
+            background: white;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .voice-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .voice-option.selected {
+            border-color: #667eea;
+            background: #e0e7ff;
+        }
+
+        .voice-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .voice-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+            flex: 1;
+        }
+
+        .voice-lang {
+            color: #666;
+            font-size: 0.8em;
+        }
+
+        .test-voice-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background 0.3s;
+            margin-top: 5px;
+            width: 100%;
+        }
+
+        .test-voice-btn:hover {
+            background: #5568d3;
+        }
+
+        .voice-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .voice-control-group {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .voice-control-group label {
+            display: block;
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .voice-control-group input[type="range"] {
+            flex: 1;
+        }
+
+        .voice-control-group input[type="number"] {
+            width: 70px;
+            padding: 5px 8px;
+            border: 2px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
         .sequence-container {
             margin-bottom: 30px;
         }
@@ -52,7 +181,6 @@
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 15px;
-            position: relative;
         }
 
         .sequence-header {
@@ -104,7 +232,7 @@
             margin-bottom: 20px;
         }
 
-        .add-sequence-btn, .generate-btn, .play-btn, .download-btn {
+        .add-sequence-btn, .play-btn {
             color: white;
             border: none;
             padding: 12px 24px;
@@ -123,16 +251,6 @@
         .add-sequence-btn:hover {
             background: #5568d3;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .generate-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .generate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
         }
 
         .play-btn {
@@ -144,16 +262,7 @@
             transform: translateY(-2px);
         }
 
-        .download-btn {
-            background: #f59e0b;
-        }
-
-        .download-btn:hover {
-            background: #d97706;
-            transform: translateY(-2px);
-        }
-
-        .generate-btn:disabled, .play-btn:disabled, .download-btn:disabled {
+        .play-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
             transform: none;
@@ -204,138 +313,16 @@
             border-radius: 5px;
             margin-top: 5px;
         }
-
-        .voice-selector {
-            background: #f8f9ff;
-            border: 2px solid #e0e7ff;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .voice-selector h3 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.1em;
-        }
-
-        .voice-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .voice-option {
-            background: white;
-            border: 2px solid #d1d5db;
-            border-radius: 8px;
-            padding: 12px;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .voice-option:hover {
-            border-color: #667eea;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-        }
-
-        .voice-option.selected {
-            border-color: #667eea;
-            background: #e0e7ff;
-        }
-
-        .voice-option input[type="radio"] {
-            cursor: pointer;
-        }
-
-        .voice-label {
-            flex: 1;
-        }
-
-        .voice-name {
-            font-weight: 600;
-            color: #333;
-            font-size: 0.95em;
-        }
-
-        .voice-lang {
-            color: #666;
-            font-size: 0.8em;
-        }
-
-        .test-voice-btn {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.8em;
-            transition: background 0.3s;
-        }
-
-        .test-voice-btn:hover {
-            background: #5568d3;
-        }
-
-        .voice-controls {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .voice-control-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .voice-control-group label {
-            font-size: 0.9em;
-            color: #666;
-            font-weight: 500;
-        }
-
-        .voice-control-group input[type="range"] {
-            width: 120px;
-        }
-
-        .voice-control-group input[type="number"] {
-            width: 60px;
-            padding: 5px 8px;
-            border: 2px solid #d1d5db;
-            border-radius: 5px;
-            font-size: 0.9em;
-        }
-
-        .player-container {
-            margin-top: 20px;
-            padding: 20px;
-            background: #f8f9ff;
-            border-radius: 12px;
-            display: none;
-        }
-
-        .player-container.show {
-            display: block;
-        }
-
-        audio {
-            width: 100%;
-            margin-top: 10px;
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>🧘 Breathing Exercise Audio Generator</h1>
-        <p class="subtitle">Create custom guided breathing exercises with real voice and downloadable audio</p>
+        <p class="subtitle">Create custom guided breathing exercises with real voice</p>
+
+        <div class="info-box">
+            <strong>Note:</strong> Due to browser limitations, speech synthesis plays live in your browser. The audio cannot be downloaded as a file with voice included. Click "Play Audio" to hear your breathing exercise with the selected voice.
+        </div>
 
         <div class="example">
             <div class="example-title">Format:</div>
@@ -343,18 +330,33 @@
             <div class="example-code">2min, inhale, 4sec, hold, 4sec, exhale, 10sec, hold, 4sec</div>
         </div>
 
-        <div class="sequence-container" id="sequenceContainer"></div>
-
-        <button class="add-sequence-btn" onclick="addSequence()">+ Add Sequence Row</button>
-        
-        <div class="btn-group">
-            <button class="generate-btn" onclick="generateAudio()">Generate Audio</button>
-            <button class="play-btn" id="playBtn" onclick="playAudio()" disabled>▶ Play</button>
-            <button class="download-btn" id="downloadBtn" onclick="downloadAudio()" disabled>⬇ Download WAV</button>
+        <div class="voice-selector">
+            <h3>🎙️ Voice Selection</h3>
+            <div id="voiceStatus" style="color: #666; margin-bottom: 10px;">Loading voices...</div>
+            <div class="voice-grid" id="voiceGrid"></div>
+            <div class="voice-controls">
+                <div class="voice-control-group">
+                    <label>Speed</label>
+                    <div class="control-row">
+                        <input type="range" id="voiceRate" min="0.5" max="1.5" step="0.1" value="0.8">
+                        <input type="number" id="voiceRateNum" min="0.5" max="1.5" step="0.1" value="0.8">
+                    </div>
+                </div>
+                <div class="voice-control-group">
+                    <label>Pitch</label>
+                    <div class="control-row">
+                        <input type="range" id="voicePitch" min="0.5" max="2" step="0.1" value="1.0">
+                        <input type="number" id="voicePitchNum" min="0.5" max="2" step="0.1" value="1.0">
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="player-container" id="playerContainer">
-            <audio id="audioPlayer" controls></audio>
+        <div class="sequence-container" id="sequenceContainer"></div>
+
+        <div class="btn-group">
+            <button class="add-sequence-btn" onclick="addSequence()">+ Add Sequence Row</button>
+            <button class="play-btn" id="playBtn" onclick="playAudio()">▶ Play Audio</button>
         </div>
 
         <div id="status"></div>
@@ -362,8 +364,138 @@
 
     <script>
         let sequenceCount = 0;
-        let generatedAudioBlob = null;
-        let audioContext = null;
+        let selectedVoice = null;
+        let voiceRate = 0.8;
+        let voicePitch = 1.0;
+        let allVoices = [];
+
+        function loadVoices() {
+            allVoices = speechSynthesis.getVoices();
+            const voiceGrid = document.getElementById('voiceGrid');
+            const voiceStatus = document.getElementById('voiceStatus');
+            
+            if (allVoices.length === 0) {
+                voiceStatus.textContent = 'Waiting for voices to load...';
+                return;
+            }
+
+            // Filter for English voices
+            const englishVoices = allVoices.filter(v => v.lang.startsWith('en'));
+            
+            if (englishVoices.length === 0) {
+                voiceStatus.textContent = 'No English voices found. Using default.';
+                selectedVoice = allVoices[0];
+                return;
+            }
+
+            // Sort voices by quality indicators
+            const sortedVoices = englishVoices.sort((a, b) => {
+                const aScore = (a.name.toLowerCase().includes('natural') ? 100 : 0) +
+                              (a.name.toLowerCase().includes('google') ? 90 : 0) +
+                              (a.name.toLowerCase().includes('premium') ? 85 : 0) +
+                              (a.name.toLowerCase().includes('enhanced') ? 80 : 0) +
+                              (a.name.toLowerCase().includes('female') || a.name.toLowerCase().includes('samantha') ? 70 : 0) +
+                              (a.localService ? 50 : 0);
+                const bScore = (b.name.toLowerCase().includes('natural') ? 100 : 0) +
+                              (b.name.toLowerCase().includes('google') ? 90 : 0) +
+                              (b.name.toLowerCase().includes('premium') ? 85 : 0) +
+                              (b.name.toLowerCase().includes('enhanced') ? 80 : 0) +
+                              (b.name.toLowerCase().includes('female') || b.name.toLowerCase().includes('samantha') ? 70 : 0) +
+                              (b.localService ? 50 : 0);
+                return bScore - aScore;
+            });
+
+            selectedVoice = sortedVoices[0];
+            voiceStatus.textContent = `${sortedVoices.length} voices available. Click to select:`;
+
+            voiceGrid.innerHTML = sortedVoices.map((voice, idx) => `
+                <div class="voice-option ${idx === 0 ? 'selected' : ''}" onclick="selectVoice(${idx})" data-index="${idx}">
+                    <div class="voice-header">
+                        <div class="voice-name">${voice.name}</div>
+                    </div>
+                    <div class="voice-lang">${voice.lang} ${voice.localService ? '(Local)' : '(Online)'}</div>
+                    <button class="test-voice-btn" onclick="event.stopPropagation(); testVoice(${idx})">🔊 Test Voice</button>
+                </div>
+            `).join('');
+        }
+
+        function selectVoice(index) {
+            const englishVoices = allVoices.filter(v => v.lang.startsWith('en')).sort((a, b) => {
+                const aScore = (a.name.toLowerCase().includes('natural') ? 100 : 0) +
+                              (a.name.toLowerCase().includes('google') ? 90 : 0) +
+                              (a.name.toLowerCase().includes('premium') ? 85 : 0) +
+                              (a.name.toLowerCase().includes('enhanced') ? 80 : 0) +
+                              (a.name.toLowerCase().includes('female') || a.name.toLowerCase().includes('samantha') ? 70 : 0) +
+                              (a.localService ? 50 : 0);
+                const bScore = (b.name.toLowerCase().includes('natural') ? 100 : 0) +
+                              (b.name.toLowerCase().includes('google') ? 90 : 0) +
+                              (b.name.toLowerCase().includes('premium') ? 85 : 0) +
+                              (b.name.toLowerCase().includes('enhanced') ? 80 : 0) +
+                              (b.name.toLowerCase().includes('female') || b.name.toLowerCase().includes('samantha') ? 70 : 0) +
+                              (b.localService ? 50 : 0);
+                return bScore - aScore;
+            });
+            selectedVoice = englishVoices[index];
+            
+            document.querySelectorAll('.voice-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector(`[data-index="${index}"]`).classList.add('selected');
+        }
+
+        function testVoice(index) {
+            const englishVoices = allVoices.filter(v => v.lang.startsWith('en')).sort((a, b) => {
+                const aScore = (a.name.toLowerCase().includes('natural') ? 100 : 0) +
+                              (a.name.toLowerCase().includes('google') ? 90 : 0) +
+                              (a.name.toLowerCase().includes('premium') ? 85 : 0) +
+                              (a.name.toLowerCase().includes('enhanced') ? 80 : 0) +
+                              (a.name.toLowerCase().includes('female') || a.name.toLowerCase().includes('samantha') ? 70 : 0) +
+                              (a.localService ? 50 : 0);
+                const bScore = (b.name.toLowerCase().includes('natural') ? 100 : 0) +
+                              (b.name.toLowerCase().includes('google') ? 90 : 0) +
+                              (b.name.toLowerCase().includes('premium') ? 85 : 0) +
+                              (b.name.toLowerCase().includes('enhanced') ? 80 : 0) +
+                              (b.name.toLowerCase().includes('female') || b.name.toLowerCase().includes('samantha') ? 70 : 0) +
+                              (b.localService ? 50 : 0);
+                return bScore - aScore;
+            });
+            const voice = englishVoices[index];
+            
+            const utterance = new SpeechSynthesisUtterance('Breathe in slowly, hold your breath, now breathe out');
+            utterance.voice = voice;
+            utterance.rate = voiceRate;
+            utterance.pitch = voicePitch;
+            utterance.volume = 1.0;
+            
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utterance);
+        }
+
+        // Voice control syncing
+        const rateSlider = document.getElementById('voiceRate');
+        const rateNum = document.getElementById('voiceRateNum');
+        const pitchSlider = document.getElementById('voicePitch');
+        const pitchNum = document.getElementById('voicePitchNum');
+
+        rateSlider.addEventListener('input', (e) => {
+            voiceRate = parseFloat(e.target.value);
+            rateNum.value = voiceRate;
+        });
+
+        rateNum.addEventListener('input', (e) => {
+            voiceRate = parseFloat(e.target.value);
+            rateSlider.value = voiceRate;
+        });
+
+        pitchSlider.addEventListener('input', (e) => {
+            voicePitch = parseFloat(e.target.value);
+            pitchNum.value = voicePitch;
+        });
+
+        pitchNum.addEventListener('input', (e) => {
+            voicePitch = parseFloat(e.target.value);
+            pitchSlider.value = voicePitch;
+        });
 
         function addSequence() {
             sequenceCount++;
@@ -395,7 +527,6 @@
             const instructions = [];
 
             for (const part of parts) {
-                // Check if it's a pause (number followed by min or sec)
                 const pauseMatch = part.match(/^(\d+(?:\.\d+)?)\s*(min|sec)$/i);
                 if (pauseMatch) {
                     const value = parseFloat(pauseMatch[1]);
@@ -403,7 +534,6 @@
                     const seconds = unit === 'min' ? value * 60 : value;
                     instructions.push({ type: 'pause', duration: seconds });
                 } else if (part) {
-                    // It's speech text
                     instructions.push({ type: 'speech', text: part });
                 }
             }
@@ -411,43 +541,7 @@
             return instructions;
         }
 
-        async function recordSpeech(text) {
-            return new Promise((resolve, reject) => {
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.rate = 0.8;
-                utterance.pitch = 1.0;
-                utterance.volume = 1.0;
-
-                const voices = speechSynthesis.getVoices();
-                const preferredVoice = voices.find(v => 
-                    v.name.includes('Female') || 
-                    v.name.includes('Samantha') || 
-                    v.name.includes('Google') ||
-                    v.name.includes('Natural') ||
-                    (v.lang.startsWith('en') && v.name.includes('US'))
-                ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
-                
-                if (preferredVoice) {
-                    utterance.voice = preferredVoice;
-                }
-
-                let startTime = Date.now();
-                
-                utterance.onend = () => {
-                    const duration = (Date.now() - startTime) / 1000;
-                    resolve(duration);
-                };
-
-                utterance.onerror = (e) => {
-                    console.error('Speech error:', e);
-                    resolve(2); // fallback duration
-                };
-                
-                speechSynthesis.speak(utterance);
-            });
-        }
-
-        async function generateAudio() {
+        async function playAudio() {
             const statusDiv = document.getElementById('status');
             const sequences = document.querySelectorAll('.sequence');
             
@@ -457,15 +551,18 @@
                 return;
             }
 
+            if (!selectedVoice) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = 'Please wait for voices to load, then try again';
+                return;
+            }
+
             statusDiv.className = 'status info';
-            statusDiv.textContent = 'Analyzing sequences and preparing voices...';
+            statusDiv.textContent = 'Starting breathing exercise...';
 
             try {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                const sampleRate = audioContext.sampleRate;
                 let allInstructions = [];
-
-                // Parse all sequences
+                
                 sequences.forEach(seq => {
                     const textarea = seq.querySelector('.input-area');
                     const instructions = parseSequence(textarea.value);
@@ -476,51 +573,41 @@
                     throw new Error('No valid instructions found');
                 }
 
-                statusDiv.textContent = 'Measuring speech durations (playing silently)...';
-
-                // Measure actual speech durations
-                const speechInstructions = allInstructions.filter(i => i.type === 'speech');
-                for (let i = 0; i < speechInstructions.length; i++) {
-                    statusDiv.textContent = `Measuring speech ${i + 1}/${speechInstructions.length}...`;
-                    const duration = await recordSpeech(speechInstructions[i].text);
-                    speechInstructions[i].duration = duration;
-                    await new Promise(resolve => setTimeout(resolve, 100)); // Small gap between measurements
-                }
-
                 // Calculate total duration
                 let totalDuration = 0;
                 for (const inst of allInstructions) {
-                    totalDuration += inst.type === 'pause' ? inst.duration : inst.duration;
+                    if (inst.type === 'pause') {
+                        totalDuration += inst.duration;
+                    } else {
+                        totalDuration += 2; // Estimate 2 seconds per speech
+                    }
                 }
 
-                statusDiv.textContent = `Generating ${Math.round(totalDuration)}s audio file...`;
-
-                // Create audio buffer
-                const totalSamples = Math.ceil(totalDuration * sampleRate);
-                const audioBuffer = audioContext.createBuffer(1, totalSamples, sampleRate);
-                const channelData = audioBuffer.getChannelData(0);
-
-                // Fill with silence
-                channelData.fill(0);
-
-                // Convert to WAV
-                const wavBuffer = audioBufferToWav(audioBuffer);
-                generatedAudioBlob = new Blob([wavBuffer], { type: 'audio/wav' });
-
-                // Show player
-                const audioPlayer = document.getElementById('audioPlayer');
-                const playerContainer = document.getElementById('playerContainer');
-                audioPlayer.src = URL.createObjectURL(generatedAudioBlob);
-                playerContainer.classList.add('show');
-
-                document.getElementById('playBtn').disabled = false;
-                document.getElementById('downloadBtn').disabled = false;
-
                 statusDiv.className = 'status success';
-                statusDiv.textContent = `Audio ready! Duration: ${Math.round(totalDuration)}s. Click Play to hear with real voice, or Download to save.`;
+                statusDiv.textContent = `Playing breathing exercise (${Math.round(totalDuration)}s)...`;
 
-                // Now play with actual voice
-                playWithVoice(allInstructions);
+                // Play with timing
+                let currentTime = 0;
+                
+                for (const inst of allInstructions) {
+                    setTimeout(() => {
+                        if (inst.type === 'speech') {
+                            const utterance = new SpeechSynthesisUtterance(inst.text);
+                            utterance.voice = selectedVoice;
+                            utterance.rate = voiceRate;
+                            utterance.pitch = voicePitch;
+                            utterance.volume = 1.0;
+                            speechSynthesis.speak(utterance);
+                        }
+                    }, currentTime * 1000);
+
+                    currentTime += inst.type === 'pause' ? inst.duration : 2;
+                }
+
+                setTimeout(() => {
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = 'Breathing exercise complete!';
+                }, currentTime * 1000);
 
             } catch (error) {
                 statusDiv.className = 'status error';
@@ -529,142 +616,15 @@
             }
         }
 
-        async function playWithVoice(instructions) {
-            let currentTime = 0;
-            
-            for (const inst of instructions) {
-                setTimeout(async () => {
-                    if (inst.type === 'speech') {
-                        const utterance = new SpeechSynthesisUtterance(inst.text);
-                        utterance.rate = 0.8;
-                        utterance.pitch = 1.0;
-                        utterance.volume = 1.0;
-
-                        const voices = speechSynthesis.getVoices();
-                        const preferredVoice = voices.find(v => 
-                            v.name.includes('Female') || 
-                            v.name.includes('Samantha') || 
-                            v.name.includes('Google') ||
-                            v.name.includes('Natural') ||
-                            (v.lang.startsWith('en') && v.name.includes('US'))
-                        ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
-                        
-                        if (preferredVoice) {
-                            utterance.voice = preferredVoice;
-                        }
-
-                        speechSynthesis.speak(utterance);
-                    }
-                }, currentTime * 1000);
-
-                currentTime += inst.type === 'pause' ? inst.duration : inst.duration;
-            }
+        // Load voices when ready
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
         }
-
-        function audioBufferToWav(buffer) {
-            const numChannels = buffer.numberOfChannels;
-            const sampleRate = buffer.sampleRate;
-            const format = 1; // PCM
-            const bitDepth = 16;
-
-            const bytesPerSample = bitDepth / 8;
-            const blockAlign = numChannels * bytesPerSample;
-
-            const data = [];
-            for (let i = 0; i < buffer.numberOfChannels; i++) {
-                data.push(buffer.getChannelData(i));
-            }
-
-            const interleaved = interleave(data);
-            const dataLength = interleaved.length * bytesPerSample;
-            const headerLength = 44;
-            const totalLength = headerLength + dataLength;
-
-            const arrayBuffer = new ArrayBuffer(totalLength);
-            const view = new DataView(arrayBuffer);
-
-            writeString(view, 0, 'RIFF');
-            view.setUint32(4, totalLength - 8, true);
-            writeString(view, 8, 'WAVE');
-            writeString(view, 12, 'fmt ');
-            view.setUint32(16, 16, true);
-            view.setUint16(20, format, true);
-            view.setUint16(22, numChannels, true);
-            view.setUint32(24, sampleRate, true);
-            view.setUint32(28, sampleRate * blockAlign, true);
-            view.setUint16(32, blockAlign, true);
-            view.setUint16(34, bitDepth, true);
-            writeString(view, 36, 'data');
-            view.setUint32(40, dataLength, true);
-
-            floatTo16BitPCM(view, 44, interleaved);
-
-            return arrayBuffer;
-        }
-
-        function interleave(channelData) {
-            const length = channelData[0].length;
-            const result = new Float32Array(length * channelData.length);
-            let offset = 0;
-            for (let i = 0; i < length; i++) {
-                for (let channel = 0; channel < channelData.length; channel++) {
-                    result[offset++] = channelData[channel][i];
-                }
-            }
-            return result;
-        }
-
-        function writeString(view, offset, string) {
-            for (let i = 0; i < string.length; i++) {
-                view.setUint8(offset + i, string.charCodeAt(i));
-            }
-        }
-
-        function floatTo16BitPCM(view, offset, input) {
-            for (let i = 0; i < input.length; i++, offset += 2) {
-                const s = Math.max(-1, Math.min(1, input[i]));
-                view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-            }
-        }
-
-        function playAudio() {
-            const audioPlayer = document.getElementById('audioPlayer');
-            
-            // Parse and play with voice
-            const sequences = document.querySelectorAll('.sequence');
-            let allInstructions = [];
-            
-            sequences.forEach(seq => {
-                const textarea = seq.querySelector('.input-area');
-                const instructions = parseSequence(textarea.value);
-                allInstructions = allInstructions.concat(instructions);
-            });
-
-            playWithVoice(allInstructions);
-        }
-
-        function downloadAudio() {
-            if (!generatedAudioBlob) return;
-
-            const url = URL.createObjectURL(generatedAudioBlob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'breathing-exercise.wav';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            const statusDiv = document.getElementById('status');
-            statusDiv.className = 'status info';
-            statusDiv.textContent = 'Note: The downloaded file contains silence with proper timing. The voice will play when you click Play button.';
-        }
-
-        // Load voices
-        window.speechSynthesis.onvoiceschanged = () => {
-            speechSynthesis.getVoices();
-        };
-        speechSynthesis.getVoices();
+        
+        // Try loading immediately too
+        setTimeout(loadVoices, 100);
+        setTimeout(loadVoices, 500);
+        setTimeout(loadVoices, 1000);
 
         // Add first sequence on load
         addSequence();
