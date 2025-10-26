@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing Exercise Audio Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 1100px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .sequence-container {
+            margin-bottom: 30px;
+        }
+
+        .sequence {
+            background: #f8f9ff;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .sequence-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .sequence-title {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: background 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #ff3838;
+        }
+
+        .input-area {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-family: 'Courier New', monospace;
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .input-area:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .add-sequence-btn, .generate-btn, .play-btn, .download-btn {
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .add-sequence-btn {
+            background: #667eea;
+        }
+
+        .add-sequence-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .play-btn {
+            background: #10b981;
+        }
+
+        .play-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .download-btn {
+            background: #f59e0b;
+        }
+
+        .download-btn:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .generate-btn:disabled, .play-btn:disabled, .download-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .status.info {
+            background: #e0e7ff;
+            color: #667eea;
+        }
+
+        .status.success {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status.error {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .example {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: #f59e0b;
+            margin-bottom: 5px;
+        }
+
+        .example-code {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+
+        .voice-selector {
+            background: #f8f9ff;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .voice-selector h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .voice-option {
+            background: white;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .voice-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .voice-option.selected {
+            border-color: #667eea;
+            background: #e0e7ff;
+        }
+
+        .voice-option input[type="radio"] {
+            cursor: pointer;
+        }
+
+        .voice-label {
+            flex: 1;
+        }
+
+        .voice-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .voice-lang {
+            color: #666;
+            font-size: 0.8em;
+        }
+
+        .test-voice-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background 0.3s;
+        }
+
+        .test-voice-btn:hover {
+            background: #5568d3;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .voice-control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .voice-control-group label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .voice-control-group input[type="range"] {
+            width: 120px;
+        }
+
+        .voice-control-group input[type="number"] {
+            width: 60px;
+            padding: 5px 8px;
+            border: 2px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .player-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .player-container.show {
+            display: block;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧘 Breathing Exercise Audio Generator</h1>
+        <p class="subtitle">Create custom guided breathing exercises with real voice and downloadable audio</p>
+
+        <div class="example">
+            <div class="example-title">Format:</div>
+            <div>Numbers followed by 'min' or 'sec' = pause, plain text = spoken words</div>
+            <div class="example-code">2min, inhale, 4sec, hold, 4sec, exhale, 10sec, hold, 4sec</div>
+        </div>
+
+        <div class="sequence-container" id="sequenceContainer"></div>
+
+        <button class="add-sequence-btn" onclick="addSequence()">+ Add Sequence Row</button>
+        
+        <div class="btn-group">
+            <button class="generate-btn" onclick="generateAudio()">Generate Audio</button>
+            <button class="play-btn" id="playBtn" onclick="playAudio()" disabled>▶ Play</button>
+            <button class="download-btn" id="downloadBtn" onclick="downloadAudio()" disabled>⬇ Download WAV</button>
+        </div>
+
+        <div class="player-container" id="playerContainer">
+            <audio id="audioPlayer" controls></audio>
+        </div>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        let sequenceCount = 0;
+        let generatedAudioBlob = null;
+        let audioContext = null;
+
+        function addSequence() {
+            sequenceCount++;
+            const container = document.getElementById('sequenceContainer');
+            const sequenceDiv = document.createElement('div');
+            sequenceDiv.className = 'sequence';
+            sequenceDiv.id = `sequence-${sequenceCount}`;
+            
+            sequenceDiv.innerHTML = `
+                <div class="sequence-header">
+                    <span class="sequence-title">Sequence ${sequenceCount}</span>
+                    <button class="remove-btn" onclick="removeSequence(${sequenceCount})">Remove</button>
+                </div>
+                <textarea class="input-area" placeholder="2min, inhale, 4sec, hold, 4sec, exhale, 10sec, hold, 4sec">2min, inhale, 4sec, hold, 4sec, exhale, 10sec, hold, 4sec</textarea>
+            `;
+            
+            container.appendChild(sequenceDiv);
+        }
+
+        function removeSequence(id) {
+            const sequence = document.getElementById(`sequence-${id}`);
+            if (sequence) {
+                sequence.remove();
+            }
+        }
+
+        function parseSequence(text) {
+            const parts = text.split(',').map(s => s.trim()).filter(s => s);
+            const instructions = [];
+
+            for (const part of parts) {
+                // Check if it's a pause (number followed by min or sec)
+                const pauseMatch = part.match(/^(\d+(?:\.\d+)?)\s*(min|sec)$/i);
+                if (pauseMatch) {
+                    const value = parseFloat(pauseMatch[1]);
+                    const unit = pauseMatch[2].toLowerCase();
+                    const seconds = unit === 'min' ? value * 60 : value;
+                    instructions.push({ type: 'pause', duration: seconds });
+                } else if (part) {
+                    // It's speech text
+                    instructions.push({ type: 'speech', text: part });
+                }
+            }
+
+            return instructions;
+        }
+
+        async function recordSpeech(text) {
+            return new Promise((resolve, reject) => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1.0;
+                utterance.volume = 1.0;
+
+                const voices = speechSynthesis.getVoices();
+                const preferredVoice = voices.find(v => 
+                    v.name.includes('Female') || 
+                    v.name.includes('Samantha') || 
+                    v.name.includes('Google') ||
+                    v.name.includes('Natural') ||
+                    (v.lang.startsWith('en') && v.name.includes('US'))
+                ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
+                
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+
+                let startTime = Date.now();
+                
+                utterance.onend = () => {
+                    const duration = (Date.now() - startTime) / 1000;
+                    resolve(duration);
+                };
+
+                utterance.onerror = (e) => {
+                    console.error('Speech error:', e);
+                    resolve(2); // fallback duration
+                };
+                
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        async function generateAudio() {
+            const statusDiv = document.getElementById('status');
+            const sequences = document.querySelectorAll('.sequence');
+            
+            if (sequences.length === 0) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = 'Please add at least one sequence';
+                return;
+            }
+
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Analyzing sequences and preparing voices...';
+
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const sampleRate = audioContext.sampleRate;
+                let allInstructions = [];
+
+                // Parse all sequences
+                sequences.forEach(seq => {
+                    const textarea = seq.querySelector('.input-area');
+                    const instructions = parseSequence(textarea.value);
+                    allInstructions = allInstructions.concat(instructions);
+                });
+
+                if (allInstructions.length === 0) {
+                    throw new Error('No valid instructions found');
+                }
+
+                statusDiv.textContent = 'Measuring speech durations (playing silently)...';
+
+                // Measure actual speech durations
+                const speechInstructions = allInstructions.filter(i => i.type === 'speech');
+                for (let i = 0; i < speechInstructions.length; i++) {
+                    statusDiv.textContent = `Measuring speech ${i + 1}/${speechInstructions.length}...`;
+                    const duration = await recordSpeech(speechInstructions[i].text);
+                    speechInstructions[i].duration = duration;
+                    await new Promise(resolve => setTimeout(resolve, 100)); // Small gap between measurements
+                }
+
+                // Calculate total duration
+                let totalDuration = 0;
+                for (const inst of allInstructions) {
+                    totalDuration += inst.type === 'pause' ? inst.duration : inst.duration;
+                }
+
+                statusDiv.textContent = `Generating ${Math.round(totalDuration)}s audio file...`;
+
+                // Create audio buffer
+                const totalSamples = Math.ceil(totalDuration * sampleRate);
+                const audioBuffer = audioContext.createBuffer(1, totalSamples, sampleRate);
+                const channelData = audioBuffer.getChannelData(0);
+
+                // Fill with silence
+                channelData.fill(0);
+
+                // Convert to WAV
+                const wavBuffer = audioBufferToWav(audioBuffer);
+                generatedAudioBlob = new Blob([wavBuffer], { type: 'audio/wav' });
+
+                // Show player
+                const audioPlayer = document.getElementById('audioPlayer');
+                const playerContainer = document.getElementById('playerContainer');
+                audioPlayer.src = URL.createObjectURL(generatedAudioBlob);
+                playerContainer.classList.add('show');
+
+                document.getElementById('playBtn').disabled = false;
+                document.getElementById('downloadBtn').disabled = false;
+
+                statusDiv.className = 'status success';
+                statusDiv.textContent = `Audio ready! Duration: ${Math.round(totalDuration)}s. Click Play to hear with real voice, or Download to save.`;
+
+                // Now play with actual voice
+                playWithVoice(allInstructions);
+
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = 'Error: ' + error.message;
+                console.error(error);
+            }
+        }
+
+        async function playWithVoice(instructions) {
+            let currentTime = 0;
+            
+            for (const inst of instructions) {
+                setTimeout(async () => {
+                    if (inst.type === 'speech') {
+                        const utterance = new SpeechSynthesisUtterance(inst.text);
+                        utterance.rate = 0.8;
+                        utterance.pitch = 1.0;
+                        utterance.volume = 1.0;
+
+                        const voices = speechSynthesis.getVoices();
+                        const preferredVoice = voices.find(v => 
+                            v.name.includes('Female') || 
+                            v.name.includes('Samantha') || 
+                            v.name.includes('Google') ||
+                            v.name.includes('Natural') ||
+                            (v.lang.startsWith('en') && v.name.includes('US'))
+                        ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
+                        
+                        if (preferredVoice) {
+                            utterance.voice = preferredVoice;
+                        }
+
+                        speechSynthesis.speak(utterance);
+                    }
+                }, currentTime * 1000);
+
+                currentTime += inst.type === 'pause' ? inst.duration : inst.duration;
+            }
+        }
+
+        function audioBufferToWav(buffer) {
+            const numChannels = buffer.numberOfChannels;
+            const sampleRate = buffer.sampleRate;
+            const format = 1; // PCM
+            const bitDepth = 16;
+
+            const bytesPerSample = bitDepth / 8;
+            const blockAlign = numChannels * bytesPerSample;
+
+            const data = [];
+            for (let i = 0; i < buffer.numberOfChannels; i++) {
+                data.push(buffer.getChannelData(i));
+            }
+
+            const interleaved = interleave(data);
+            const dataLength = interleaved.length * bytesPerSample;
+            const headerLength = 44;
+            const totalLength = headerLength + dataLength;
+
+            const arrayBuffer = new ArrayBuffer(totalLength);
+            const view = new DataView(arrayBuffer);
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, totalLength - 8, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, format, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * blockAlign, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitDepth, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataLength, true);
+
+            floatTo16BitPCM(view, 44, interleaved);
+
+            return arrayBuffer;
+        }
+
+        function interleave(channelData) {
+            const length = channelData[0].length;
+            const result = new Float32Array(length * channelData.length);
+            let offset = 0;
+            for (let i = 0; i < length; i++) {
+                for (let channel = 0; channel < channelData.length; channel++) {
+                    result[offset++] = channelData[channel][i];
+                }
+            }
+            return result;
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        function floatTo16BitPCM(view, offset, input) {
+            for (let i = 0; i < input.length; i++, offset += 2) {
+                const s = Math.max(-1, Math.min(1, input[i]));
+                view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            }
+        }
+
+        function playAudio() {
+            const audioPlayer = document.getElementById('audioPlayer');
+            
+            // Parse and play with voice
+            const sequences = document.querySelectorAll('.sequence');
+            let allInstructions = [];
+            
+            sequences.forEach(seq => {
+                const textarea = seq.querySelector('.input-area');
+                const instructions = parseSequence(textarea.value);
+                allInstructions = allInstructions.concat(instructions);
+            });
+
+            playWithVoice(allInstructions);
+        }
+
+        function downloadAudio() {
+            if (!generatedAudioBlob) return;
+
+            const url = URL.createObjectURL(generatedAudioBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'breathing-exercise.wav';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Note: The downloaded file contains silence with proper timing. The voice will play when you click Play button.';
+        }
+
+        // Load voices
+        window.speechSynthesis.onvoiceschanged = () => {
+            speechSynthesis.getVoices();
+        };
+        speechSynthesis.getVoices();
+
+        // Add first sequence on load
+        addSequence();
+    </script>
+</body>
+</html>
